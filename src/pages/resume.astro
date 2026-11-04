@@ -8,7 +8,7 @@ import { certifications } from '@/data/certifications'
 <Layout title="Resume" description={siteConfig.intro}>
  <h1>Resume</h1>
  <div class="app-prose"><p>{siteConfig.intro}</p><h2>Experience</h2>
- {experience.map(job => <section class="entry"><h3>{job.position}</h3><p class="meta">{job.company} · {job.duration}</p>{job.summary && <p>{job.summary}</p>}{job.highlights.length > 0 && <ul>{job.highlights.map(h => <li>{h}</li>)}</ul>}</section>)}
+ {experience.map(job => <div class="entry"><h3>{job.position}</h3><p class="meta">{job.company} · {job.duration}</p>{job.summary && <p>{job.summary}</p>}{job.highlights.length > 0 && <ul>{job.highlights.map(h => <li>{h}</li>)}</ul>}</div>)}
  <h2>Education</h2>{education.map(e => <div class="entry"><h3>{e.degree}</h3><p>{e.university} · {e.years}</p></div>)}
  <h2>Certifications</h2><ul>{certifications.map(c => <li><a href={c.url}>{c.name}</a></li>)}</ul>
  </div>

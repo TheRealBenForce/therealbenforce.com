@@ -11,6 +11,8 @@ npm install
 npm run dev
 ```
 
+Both servers accept connections from your local network by default. `npm run dev` uses port 4321 and updates as you edit. For the production build, run `npm run build` followed by `npm run preview` (port 4323). Preview serves the latest `dist/` output, so rebuild after making changes. From another device, use this computer's LAN IP instead of localhost.
+
 ## Adding Content
 
 ### Blog Posts
