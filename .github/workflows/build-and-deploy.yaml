@@ -4,11 +4,15 @@ on:
   push:
     paths:
       - src/**
+      - public/**
+      - package.json
+      - package-lock.json
+      - astro.config.mjs
       - .github/workflows/build-and-deploy.yaml
   workflow_dispatch:
     inputs:
       bucket:
-        description: 'Choose target S3 bucket for the built _site'
+        description: 'Choose target S3 bucket for the built dist'
         required: true
         default: staging.therealbenforce.com
         type: choice
@@ -24,29 +28,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          ruby-version: 3.2 # Specify the Ruby version
-
-      - name: Install Bundler
-        run: gem install bundler -v 2.7.2
-
-      - name: Cache dependencies
-        uses: actions/cache@v3
-        with:
-          path: src/vendor/bundle
-          key: ${{ runner.os }}-bundler-${{ hashFiles('**/src/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-bundler-
+          node-version: 22
 
       - name: Install dependencies
-        run: bundle install --path vendor/bundle
-        working-directory: src
+        run: npm install
 
       - name: Build the site
-        run: bundle exec jekyll build
-        working-directory: src
+        run: npm run build
 
       - name: Deploy to S3
         run: |
@@ -57,7 +48,7 @@ jobs:
           else
             BUCKET="therealbenforce.com"
           fi
-          aws s3 sync _site/ s3://$BUCKET --delete
+          aws s3 sync dist/ s3://$BUCKET --delete
         working-directory: src
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}

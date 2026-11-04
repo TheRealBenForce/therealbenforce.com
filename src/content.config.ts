@@ -15,6 +15,7 @@ const blog = defineCollection({
     avatarUrl: z.string().optional(),
     category: z.string().default('General'),
     readTime: z.number().optional(),
+    draft: z.boolean().default(false),
     featured: z.boolean().default(false)
   })
 })
@@ -29,4 +30,5 @@ const pages = defineCollection({
   })
 })
 
-export const collections = { blog, pages }
+const projects = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/projects' }), schema: z.object({ title: z.string(), description: z.string(), category: z.enum(['3d-print', 'selfhost', 'game-photography']), url: z.string().url().optional(), featured: z.boolean().default(false) }) });
+export const collections = { blog, pages, projects }

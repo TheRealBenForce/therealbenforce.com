@@ -1,103 +1,72 @@
 ---
 import '@/styles/global.css'
-
 import { ClientRouter } from 'astro:transitions'
-
-import HeadSeo from '@/layouts/HeadSeo.astro'
-import Header from '@/components/layout/header'
-
-import type { NavigationSection } from '@/components/blocks/menu-navigation'
-
-const navigationData: NavigationSection[] = [
-  {
-    title: 'Home',
-    href: '/'
-  },
-  {
-    title: 'Blog',
-    href: '/#posts'
-  },
-  {
-    title: 'About',
-    href: '/about'
-  },
-  {
-    title: 'Contact',
-    href: '/contact-us'
-  }
-]
-
-interface Props {
-  title?: string
-  description?: string
-  image?: string
-  type?: 'website' | 'article'
-  keywords?: string
-  author?: string
-  publishedTime?: string
-  modifiedTime?: string
-  noindex?: boolean
-  nofollow?: boolean
-  schema?: Record<string, any>
-}
-
-const seoProps = Astro.props as Props
+import HeadSeo from './HeadSeo.astro'
+import { siteConfig } from '@/data/site-config'
+import { projectCategories } from '@/data/project-categories'
+interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; keywords?: string; author?: string; publishedTime?: string; modifiedTime?: string; noindex?: boolean; nofollow?: boolean; schema?: Record<string, unknown> }
+const path = Astro.url.pathname
+const active = (href: string) => path.replace(/\/$/, '') === href.replace(/\/$/, '')
 ---
-
 <!doctype html>
-<html lang='en' class='scroll-smooth'>
-  <head>
-    <HeadSeo {...seoProps} />
-    <ClientRouter />
-    <script is:inline>
-      ;(function () {
-        const getTheme = () => {
-          if (typeof localStorage !== 'undefined') {
-            const stored = localStorage.getItem('theme')
-            if (stored === 'light' || stored === 'dark') {
-              return stored
-            }
-          }
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-
-        const applyTheme = (doc) => {
-          const target = doc || document
-          const theme = getTheme()
-          if (theme === 'dark') {
-            target.documentElement.classList.add('dark')
-          } else {
-            target.documentElement.classList.remove('dark')
-          }
-        }
-
-        // Apply theme immediately on initial load
-        applyTheme()
-
-        // Apply theme to the INCOMING document BEFORE the DOM swap
-        // This prevents the flash of light-mode during navigation
-        document.addEventListener('astro:before-swap', (e) => {
-          applyTheme(e.newDocument)
-        })
-
-        // Re-apply theme after page load as a safety net
-        document.addEventListener('astro:page-load', () => applyTheme())
-      })()
-    </script>
-    <style>
-      /* Disable all view transitions while keeping client-side navigation */
-      ::view-transition-group(*),
-      ::view-transition-old(*),
-      ::view-transition-new(*) {
-        animation-duration: 0ms !important;
-      }
-    </style>
-  </head>
-  <body class='flex h-dvh w-full flex-col overflow-hidden'>
-    {/* Header - fixed at top */}
-    <Header navigationData={navigationData} client:load />
-
-    {/* Scrollable content area */}
-    <main class='flex flex-1 flex-col overflow-y-auto *:scroll-mt-0'><slot /></main>
-  </body>
+<html lang="en">
+ <head>
+  <HeadSeo {...Astro.props} />
+  <ClientRouter />
+  <script is:inline>
+   (() => {
+    const theme = () => { try { return localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch { return 'light' } }
+    const apply = (doc) => { doc.documentElement.dataset.theme = theme(); doc.documentElement.classList.toggle('dark', theme() === 'dark') }
+    apply(document)
+    document.addEventListener('astro:before-swap', e => apply(e.newDocument))
+   })()
+  </script>
+ </head>
+ <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <header class="shell site-header">
+   <a href="/" class="brand">{siteConfig.name}</a>
+   <nav aria-label="Main navigation">
+    <a href="/" aria-current={active('/') ? 'page' : undefined}>Home</a>
+    <details class="project-menu">
+     <summary>Projects <span aria-hidden="true">▾</span></summary>
+     <div class="dropdown">
+      <a href="/projects/" aria-current={active('/projects') ? 'page' : undefined}>All projects</a>
+      {projectCategories.map(category => <a href={`/projects/${category.slug}/`} aria-current={active(`/projects/${category.slug}`) ? 'page' : undefined}>{category.title}</a>)}
+     </div>
+    </details>
+    <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+    <a href="/about/" aria-current={active('/about') ? 'page' : undefined}>About</a>
+    <a href="/resume/" aria-current={active('/resume') ? 'page' : undefined}>Resume</a>
+    <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+   </nav>
+  </header>
+  <main id="main-content" class="shell" tabindex="-1"><slot /></main>
+  <footer class="shell site-footer">
+   <span>© {new Date().getFullYear()} {siteConfig.name}</span>
+   <div><a href={siteConfig.social.github}>GitHub</a> · <a href={siteConfig.social.linkedin}>LinkedIn</a> · <a href={`mailto:${siteConfig.email}`}>Email</a> · <a href="/rss.xml">RSS</a></div>
+  </footer>
+  <script>
+   function setup() {
+    document.querySelector('#theme-toggle')?.addEventListener('click', () => {
+     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+     document.documentElement.dataset.theme = next
+     document.documentElement.classList.toggle('dark', next === 'dark')
+     try { localStorage.setItem('theme', next) } catch {}
+    })
+   }
+   document.addEventListener('astro:page-load', setup)
+   document.addEventListener('click', e => {
+    for (const menu of document.querySelectorAll<HTMLDetailsElement>('.project-menu[open]')) {
+     if (!menu.contains(e.target as Node)) menu.open = false
+    }
+   })
+   document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') for(const menu of document.querySelectorAll<HTMLDetailsElement>('.project-menu[open]')) {
+     menu.open = false
+     menu.querySelector('summary')?.focus()
+    }
+   })
+  </script>
+ </body>
 </html>

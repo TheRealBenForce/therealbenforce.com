@@ -1,24 +1,5 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-
-import CTA from '@/components/blocks/cta-section/cta-section'
-
-const pageTitle = 'Contact'
-const pageDescription =
-  'Get in touch with Ben Force — enterprise security professional, SOAR developer, and cloud infrastructure engineer.'
-const pageKeywords =
-  'Ben Force, contact, security professional, SOAR, DevSecOps'
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Contact Ben Force',
-  description: pageDescription,
-  url: 'https://therealbenforce.com/contact-us'
-}
+import { siteConfig } from '@/data/site-config'
 ---
-
-<Layout title={pageTitle} description={pageDescription} keywords={pageKeywords} schema={schema}>
-  <CTA />
-</Layout>
-
+<Layout title="Contact" description="Get in touch with Ben Force."><h1>Get in touch</h1><p>Based in {siteConfig.location}.</p><p><a class="text-link" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></p><p><a class="text-link" href={siteConfig.social.github}>GitHub</a> · <a class="text-link" href={siteConfig.social.linkedin}>LinkedIn</a></p></Layout>

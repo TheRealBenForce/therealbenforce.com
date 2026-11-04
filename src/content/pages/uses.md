@@ -39,5 +39,5 @@ description: 'The tools, hardware, and software I use daily for security enginee
 
 - **Astro** — static site generator
 - **Tailwind CSS** — utility-first styling
-- **shadcn/ui** — component library
-- **Vercel** — hosting and deployment
+- **AstroPaper** — the foundation for the typography, colors, and minimal layout
+- **S3 / CloudFront** — hosting and distribution

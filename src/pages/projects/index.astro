@@ -1,0 +1,9 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import ProjectList from '@/components/astro/ProjectList.astro'
+import { projectCategories } from '@/data/project-categories'
+---
+<Layout title="Projects" description="Projects by Ben Force: 3D printing, selfhosting, and game photography.">
+ <h1>Projects</h1><p class="muted">Integrations, infrastructure, and interests beyond the day job.</p>
+ <div class="category-links">{projectCategories.map(c => <a class="text-link" href={`/projects/${c.slug}/`}>{c.title}</a>)}</div><ProjectList />
+</Layout>

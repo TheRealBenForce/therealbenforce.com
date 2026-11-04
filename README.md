@@ -2,7 +2,7 @@
 
 Personal site of **Ben Force** — enterprise security professional, SOAR developer, and cloud infrastructure engineer.
 
-Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), and [shadcn/ui](https://ui.shadcn.com).
+Built with Astro and Tailwind CSS, adapting AstroPaper's minimal styling. See [MIGRATION.md](MIGRATION.md) for the design, content workflow, and migration details.
 
 ## Development
 
@@ -51,5 +51,5 @@ Edit the TypeScript files in `src/data/`:
 - `experience.ts` — work history
 - `education.ts` — degrees
 - `certifications.ts` — professional certs
-- `projects.ts` — side projects
+- `src/content/projects/*.md` — projects (replaces the earlier `projects.ts` data)
 - `site-config.ts` — name, bio, social links

@@ -1,0 +1,13 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import ProjectList from '@/components/astro/ProjectList.astro'
+import { projectCategories } from '@/data/project-categories'
+export function getStaticPaths() { return projectCategories.map(category => ({ params: { category: category.slug }, props: { category } })) }
+const { category } = Astro.props
+---
+<Layout title={category.title} description={category.description}>
+ <h1>{category.title}</h1>
+ <p class="muted">{category.description}</p>
+ <ProjectList category={category.slug} />
+ <p><a class="text-link meta" href="/projects/">← All projects</a></p>
+</Layout>
