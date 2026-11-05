@@ -30,5 +30,15 @@ const pages = defineCollection({
   })
 })
 
-const projects = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/projects' }), schema: z.object({ title: z.string(), description: z.string(), category: z.enum(['3d-print', 'selfhost', 'game-photography']), url: z.string().url().optional(), featured: z.boolean().default(false) }) });
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.enum(['3d-print', 'selfhost', 'game-photography']),
+    url: z.string().url().optional(),
+    featured: z.boolean().default(false)
+  })
+})
+
 export const collections = { blog, pages, projects }

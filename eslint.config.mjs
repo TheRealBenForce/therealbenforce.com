@@ -26,7 +26,6 @@ export default defineConfig([
     'build/**',
     'out/**',
     '.astro/**',
-    '.vercel/**',
     '.netlify/**',
     'coverage/**',
     'eslint.config.*'

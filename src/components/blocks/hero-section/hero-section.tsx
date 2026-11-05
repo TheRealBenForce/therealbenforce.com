@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, CalendarDaysIcon, GithubIcon, LinkedinIcon } from 'lucide-react'
+import { ArrowUpRightIcon, CalendarDaysIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'

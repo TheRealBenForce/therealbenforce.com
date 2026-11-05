@@ -5,7 +5,7 @@
       "type": "node-terminal",
       "name": "Astro: Dev Server",
       "request": "launch",
-      "command": "pnpm dev",
+      "command": "npm run dev",
       "serverReadyAction": {
         "pattern": "Local.*?(https?://\\S+)",
         "uriFormat": "%s",
@@ -16,13 +16,13 @@
       "type": "node-terminal",
       "name": "Astro: Build",
       "request": "launch",
-      "command": "pnpm build"
+      "command": "npm run build"
     },
     {
       "type": "node-terminal",
       "name": "Astro: Preview",
       "request": "launch",
-      "command": "pnpm preview",
+      "command": "npm run preview",
       "serverReadyAction": {
         "pattern": "Local.*?(https?://\\S+)",
         "uriFormat": "%s",
@@ -35,18 +35,13 @@
       "name": "Chrome: Debug",
       "url": "http://localhost:4321",
       "webRoot": "${workspaceFolder}",
-      "skipFiles": [
-        "<node_internals>/**"
-      ]
+      "skipFiles": ["<node_internals>/**"]
     }
   ],
   "compounds": [
     {
       "name": "Dev + Chrome",
-      "configurations": [
-        "Astro: Dev Server",
-        "Chrome: Debug"
-      ],
+      "configurations": ["Astro: Dev Server", "Chrome: Debug"],
       "stopAll": true,
       "preLaunchTask": null
     }

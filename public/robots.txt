@@ -1,5 +1,4 @@
-# robots.txt for shadcn Studio
-# Production-ready configuration for search engine crawlers
+# robots.txt for therealbenforce.com
 
 # Allow all major search engines full access
 User-agent: *
@@ -19,7 +18,7 @@ Allow: /*.css$
 Allow: /*.js$
 
 # Sitemap location
-Sitemap: https://yourdomain.com/sitemap-index.xml
+Sitemap: https://therealbenforce.com/sitemap-index.xml
 
 # Specific bot configurations
 User-agent: Googlebot

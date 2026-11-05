@@ -1,20 +1,17 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useState } from 'react'
-import { MailIcon, MenuIcon } from 'lucide-react'
+import { MenuIcon } from 'lucide-react'
 
 import ThemeToggle from '@/components/layout/theme-toggle'
 
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import MenuDropdown from '@/components/blocks/menu-dropdown'
 import MenuNavigation from '@/components/blocks/menu-navigation'
 import type { NavigationSection } from '@/components/blocks/menu-navigation'
 
 import { cn } from '@/lib/utils'
-
-import LogoSvg from '@/assets/svg/logo'
 
 type HeaderProps = {
   navigationData: NavigationSection[]

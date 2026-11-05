@@ -1,18 +1,13 @@
 {
-  "name": "Ink - Blog Landing Page | Shadcn Studio",
-  "short_name": "Ink",
-  "description": "Ink is a free Shadcn UI Blog Landing Page template to publish articles, insights, and categories with a clean, fast, and readable layout.",
+  "name": "Ben Force",
+  "short_name": "Ben Force",
+  "description": "Personal site of Ben Force — security engineering, automation, projects, and occasional writing.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#eaedf8",
-  "theme_color": "#111826",
+  "background_color": "#212737",
+  "theme_color": "#212737",
   "orientation": "portrait-primary",
-  "categories": [
-    "productivity",
-    "business",
-    "development"
-  ],
   "icons": [
     {
       "src": "/favicon/android-chrome-192x192.png",

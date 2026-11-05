@@ -4,7 +4,7 @@ The existing Astro 5 app now uses the global and typography styles from [AstroPa
 
 ## Design
 
-- A quiet introduction and selected projects lead the homepage; at most two articles follow.
+- The homepage contains a short introduction and a link to About. Projects and articles have their own listing pages.
 - Projects has a native disclosure dropdown with keyboard/touch access, Escape, and outside-click dismissal.
 - ClientRouter preserves SPA navigation while each route builds to HTML.
 - About is a short biography; Resume contains the existing work history, education, and certifications.
@@ -26,12 +26,14 @@ featured: true
 ---
 ```
 
-Write the page body below the frontmatter. Available categories are `3d-print`, `selfhost`, and `game-photography`. Featured projects appear on the homepage. Category labels live in `src/data/project-categories.ts`; adding categories also requires extending the schema enum in `src/content.config.ts`. The example appears at `/projects/entry/my-project/`.
+Write the page body below the frontmatter. Available categories are `3d-print`, `selfhost`, and `game-photography`. The `featured` field is retained in the schema but does not currently affect the homepage or project listings. Category labels live in `src/data/project-categories.ts`; adding categories also requires extending the schema enum in `src/content.config.ts`. The example appears at `/projects/entry/my-project/`.
 
 For writing, use the existing blog frontmatter documented in README and optionally add `draft: true`. Drafts are excluded from routes, lists, and RSS; featured posts are included in RSS. Use an ISO date such as `'2026-11-04'`. The filename determines the URL; keep the existing `slug` field equal to that filename.
 
 ## Validation and hosting
 
-Use Node 22.12+ and run `npm install`, `npm run dev`, `npm run build`, and `npm run check-types`. Build output is `dist/`. The existing S3 workflow now builds Astro instead of Jekyll, retaining its staging/production destinations. No deployment was performed as part of this migration.
+Use Node 22.13+ and npm. Run `npm ci`, `npm run dev`, `npm run lint`, `npm run check-types`, and `npm run build`. Build output is the root `dist/` directory. The S3 workflow installs the committed `package-lock.json` with `npm ci`, builds Astro instead of Jekyll, and uploads `dist/` to the existing staging/production destinations. No deployment was performed as part of this migration.
 
-This repository ignores lockfiles, so the workflow uses `npm install`. Tracking a lockfile and adopting `npm ci` is a useful follow-up. Legacy React/shadcn components remain available for incremental cleanup; the new public pages use Astro components. `/resume.html` forwards existing links to `/resume/`.
+AWS infrastructure and the CloudFormation stack are maintained and deployed from a separate repository. This repository contains the website content deployment workflow; caching and response headers are configured with the infrastructure.
+
+The npm lockfile is tracked; the redundant pnpm lockfile and pnpm-specific configuration have been removed. Prettier uses `.prettierrc.json`. Legacy React/shadcn components remain available for incremental cleanup; the new public pages use Astro components. `/resume.html` forwards existing links to `/resume/`.

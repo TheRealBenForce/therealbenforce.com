@@ -107,7 +107,7 @@
     "**/node_modules": true,
     "**/dist": true,
     "**/.astro": true,
-    "**/pnpm-lock.yaml": true
+    "**/package-lock.json": true
   },
   // Path Intellisense Settings
   "path-intellisense.mappings": {
@@ -120,7 +120,6 @@
     "shadcn",
     "tailwindcss",
     "clsx",
-    "pnpm",
     "webmanifest",
     "crossorigin"
   ],
