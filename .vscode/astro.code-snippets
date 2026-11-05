@@ -129,23 +129,6 @@
     ],
     "description": "Create WebPage schema"
   },
-  "Schema.org Article": {
-    "prefix": "schemaarticle",
-    "body": [
-      "import { generateArticleSchema } from '@/utils/seo'",
-      "",
-      "const schema = generateArticleSchema(",
-      "  '${1:Article Title}',",
-      "  '${2:Article description}',",
-      "  '${3:2026-01-01T00:00:00Z}',",
-      "  '${4:2026-01-01T00:00:00Z}',",
-      "  '${5:Author Name}',",
-      "  '${6:/image.jpg}',",
-      "  '${7:https://yourdomain.com}'",
-      ")"
-    ],
-    "description": "Create Article schema using utility"
-  },
   "Tailwind Container": {
     "prefix": "tcontainer",
     "body": ["<div class='container mx-auto px-4 ${1:py-8}'>", "  $0", "</div>"],
@@ -162,11 +145,7 @@
   },
   "Tailwind Flex": {
     "prefix": "tflex",
-    "body": [
-      "<div class='flex ${1:flex-col} ${2:items-center} ${3:justify-center} gap-${4:4}'>",
-      "  $0",
-      "</div>"
-    ],
+    "body": ["<div class='flex ${1:flex-col} ${2:items-center} ${3:justify-center} gap-${4:4}'>", "  $0", "</div>"],
     "description": "Tailwind flex container"
   }
 }

@@ -3,12 +3,10 @@ import { defineConfig } from 'astro/config'
 import tailwindcss from '@tailwindcss/vite'
 import sitemap from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
-import react from '@astrojs/react'
 
 export default defineConfig({
   site: 'https://therealbenforce.com',
   integrations: [
-    react(),
     mdx(),
     sitemap({
       filter: page => !page.includes('/admin/') && !page.includes('/private/'),
@@ -70,9 +68,6 @@ export default defineConfig({
     build: {
       cssMinify: true,
       minify: 'esbuild'
-    },
-    ssr: {
-      noExternal: ['@radix-ui/*']
     }
   },
   markdown: {

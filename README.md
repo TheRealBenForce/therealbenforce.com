@@ -65,4 +65,4 @@ Edit the TypeScript files in `src/data/` for personal and resume information:
 - `certifications.ts` — professional certs
 - `site-config.ts` — name, bio, social links
 
-Projects live in `src/content/projects/*.md`; see `MIGRATION.md` for their frontmatter and category conventions. The older `src/data/projects.ts` is no longer used by the project pages.
+Projects live in `src/content/projects/*.md`; see `MIGRATION.md` for their frontmatter and category conventions.

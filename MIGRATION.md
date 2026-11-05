@@ -36,4 +36,4 @@ Use Node 22.13+ and npm. Run `npm ci`, `npm run dev`, `npm run lint`, `npm run c
 
 AWS infrastructure and the CloudFormation stack are maintained and deployed from a separate repository. This repository contains the website content deployment workflow; caching and response headers are configured with the infrastructure.
 
-The npm lockfile is tracked; the redundant pnpm lockfile and pnpm-specific configuration have been removed. Prettier uses `.prettierrc.json`. Legacy React/shadcn components remain available for incremental cleanup; the new public pages use Astro components. `/resume.html` forwards existing links to `/resume/`.
+The npm lockfile is tracked; the redundant pnpm lockfile and pnpm-specific configuration have been removed. Prettier uses `.prettierrc.json`. The unused React/shadcn template components, supporting utilities, unreferenced sample images, and React integration have been removed. Pages use Astro components and Markdown/MDX content. `/resume.html` forwards existing links to `/resume/`.

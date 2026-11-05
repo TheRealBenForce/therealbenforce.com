@@ -8,9 +8,6 @@ import astro from 'eslint-plugin-astro'
 import tsParser from '@typescript-eslint/parser'
 import tseslint from '@typescript-eslint/eslint-plugin'
 
-import react from 'eslint-plugin-react'
-import reactHooks from 'eslint-plugin-react-hooks'
-
 import stylistic from '@stylistic/eslint-plugin'
 
 import prettier from 'eslint-config-prettier/flat'
@@ -20,22 +17,13 @@ export default defineConfig([
   prettier,
 
   // Global ignores
-  globalIgnores([
-    'node_modules/**',
-    'dist/**',
-    'build/**',
-    'out/**',
-    '.astro/**',
-    '.netlify/**',
-    'coverage/**',
-    'eslint.config.*'
-  ]),
+  globalIgnores(['node_modules/**', 'dist/**', 'build/**', 'out/**', '.astro/**', 'coverage/**', 'eslint.config.*']),
 
   // =========================
-  // JS / TS / React
+  // JavaScript / TypeScript
   // =========================
   {
-    files: ['**/*.{js,cjs,mjs,jsx,ts,tsx}'],
+    files: ['**/*.{js,cjs,mjs,ts}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -43,27 +31,13 @@ export default defineConfig([
         ...globals.browser,
         ...globals.node
       },
-      parser: tsParser,
-      parserOptions: {
-        ecmaFeatures: { jsx: true }
-      }
+      parser: tsParser
     },
     plugins: {
       '@typescript-eslint': tseslint,
-      react,
-      'react-hooks': reactHooks,
       '@stylistic': stylistic
     },
-    settings: {
-      react: { version: 'detect' }
-    },
     rules: {
-      // React
-      'react/display-name': 'off',
-      'react/no-children-prop': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'react/jsx-uses-react': 'off',
-
       // TypeScript
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'error',
@@ -71,9 +45,6 @@ export default defineConfig([
       '@typescript-eslint/ban-ts-comment': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
-
-      // React Hooks
-      ...reactHooks.configs.recommended.rules,
 
       // Stylistic rules
       '@stylistic/lines-around-comment': [
@@ -118,12 +89,7 @@ export default defineConfig([
     plugins: {
       astro,
       '@typescript-eslint': tseslint,
-      react,
-      'react-hooks': reactHooks,
       '@stylistic': stylistic
-    },
-    settings: {
-      react: { version: 'detect' }
     },
     rules: {
       // Astro recommended
@@ -156,7 +122,7 @@ export default defineConfig([
   // TS-only overrides
   // =========================
   {
-    files: ['**/*.ts', '**/*.tsx'],
+    files: ['**/*.ts'],
     rules: {
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-var-requires': 'off'
