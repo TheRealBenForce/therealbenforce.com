@@ -9,13 +9,13 @@ const path = Astro.url.pathname
 const active = (href: string) => path.replace(/\/$/, '') === href.replace(/\/$/, '')
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" class="dark">
  <head>
   <HeadSeo {...Astro.props} />
   <ClientRouter />
   <script is:inline>
    (() => {
-    const theme = () => { try { return localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } catch { return 'light' } }
+    const theme = () => { try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark' } catch { return 'dark' } }
     const apply = (doc) => { doc.documentElement.dataset.theme = theme(); doc.documentElement.classList.toggle('dark', theme() === 'dark') }
     apply(document)
     document.addEventListener('astro:before-swap', e => apply(e.newDocument))
