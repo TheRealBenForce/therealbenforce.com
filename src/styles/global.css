@@ -114,7 +114,10 @@ a { text-decoration:none; }
 .entry p { margin:.4rem 0 0; font-size:.9rem; }
 .category-links { display:flex; gap:.6rem 1.5rem; flex-wrap:wrap; margin:1.25rem 0; font-size:.875rem; }
 .empty-state { padding:1.5rem 0; color:var(--muted-text); }
-.site-footer { display:flex; flex-wrap:wrap; gap:.7rem 1.5rem; justify-content:space-between; padding-block:1.5rem; border-top:1px solid var(--border); font-size:.75rem; color:var(--muted-text); }
+.site-footer { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.5rem; justify-content:space-between; padding-block:1.5rem; border-top:1px solid var(--border); font-size:.75rem; color:var(--muted-text); }
+.footer-links { display:flex; align-items:center; gap:.25rem; }
+.footer-links a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; }
+.footer-links a:hover, .footer-links a:focus-visible { color:var(--accent); }
 .skip-link { position:absolute; top:-5rem; background:var(--background); padding:.5rem; z-index:100; }
 .skip-link:focus { top:.5rem; }
 @media(max-width:700px) {

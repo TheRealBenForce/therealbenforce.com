@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css'
 import { ClientRouter } from 'astro:transitions'
+import { Github, Linkedin, Mail, Rss } from '@lucide/astro'
 import HeadSeo from './HeadSeo.astro'
 import { siteConfig } from '@/data/site-config'
 import { projectCategories } from '@/data/project-categories'
@@ -50,7 +51,12 @@ const active = (href: string) => path.replace(/\/$/, '') === href.replace(/\/$/,
   <main id="main-content" class="shell" tabindex="-1"><slot /></main>
   <footer class="shell site-footer">
    <span>© {new Date().getFullYear()} {siteConfig.name}</span>
-   <div><a href={siteConfig.social.github}>GitHub</a> · <a href={siteConfig.social.linkedin}>LinkedIn</a> · <a href={`mailto:${siteConfig.email}`}>Email</a> · <a href="/rss.xml">RSS</a></div>
+   <div class="footer-links">
+    <a href={siteConfig.social.github} aria-label="GitHub" title="GitHub"><Github size={20} aria-hidden="true" /></a>
+    <a href={siteConfig.social.linkedin} aria-label="LinkedIn" title="LinkedIn"><Linkedin size={20} aria-hidden="true" /></a>
+    <a href={`mailto:${siteConfig.email}`} aria-label="Email" title="Email"><Mail size={20} aria-hidden="true" /></a>
+    <a href="/rss.xml" aria-label="RSS" title="RSS"><Rss size={20} aria-hidden="true" /></a>
+   </div>
   </footer>
   <script>
    function closeNavigation(returnFocus = false) {
