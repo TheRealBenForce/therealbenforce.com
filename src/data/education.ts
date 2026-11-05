@@ -6,12 +6,12 @@ export interface EducationEntry {
 
 export const education: EducationEntry[] = [
   {
-    degree: 'Master of Science, Information Science',
+    degree: 'Master of Science in Information Science',
     university: 'Penn State',
     years: '2011 — 2014'
   },
   {
-    degree: 'Bachelor of Arts, Communication and Media Studies',
+    degree: 'Bachelor of Arts in Communication and Media Studies',
     university: 'Temple University',
     years: '2000 — 2005'
   }

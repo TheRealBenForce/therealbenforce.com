@@ -19,12 +19,12 @@ export const experience: ExperienceEntry[] = [
     position: 'DevSecOps Assurance Expert | Global Enterprise Security',
     duration: 'March 2023 — November 2025',
     summary:
-      'Led strategic enablement for major security initiatives, including SAST and unified vulnerability management.',
+      'Led static application security testing (SAST) and unified vulnerability management (UVM) initiatives.',
     highlights: [
-      'Reduced false-positive hardcoded credential findings by over 80% through targeted SAST query tuning.',
-      'Developed an 18-month "Journey to UVM" roadmap by aligning stakeholders across multiple security domains to a unified long-term vision.',
-      'Engineered Infrastructure as Code for foundational UVM capabilities, mapping cloud security findings to business applications using a risk-based approach.',
-      'Evaluated emerging security platforms and delivered data-driven recommendations to strengthen detection and response.'
+      'Cut false positives in hardcoded credential scans by more than 80% by tuning SAST queries.',
+      'Aligned teams across security domains on an 18-month roadmap for unified vulnerability management.',
+      'Built infrastructure as code to map cloud security findings to business applications based on risk.',
+      'Evaluated security platforms and recommended tools to improve detection and response.'
     ]
   },
   {
@@ -32,12 +32,11 @@ export const experience: ExperienceEntry[] = [
     position: 'Solutions Consultant | Workplace Experience and Architecture',
     duration: 'February 2022 — March 2023',
     summary:
-      'Improved employee experience by reducing friction in daily workflows through data-driven analysis and UX research.',
+      'Used data analysis and user experience research to improve employee IT workflows.',
     highlights: [
-      'Designed and deployed solutions that resolved 85% of negative feedback submitted through the employee Service Portal.',
-      'Led a UX case study on password reset trends, identifying why reset incidents increased 25% during the pandemic and did not return to baseline.',
-      'Implemented fixes for 4 of 11 high-impact findings identified in the case study.',
-      'Facilitated discussions with key stakeholders on modern, industry-standard self-service password reset capabilities.'
+      'Deployed fixes that addressed 85% of negative feedback submitted through the employee Service Portal.',
+      'Led a study that identified why password reset incidents rose 25% during the pandemic and stayed above baseline. Implemented fixes for four of the 11 priority findings.',
+      'Led discussions with stakeholders on self-service password reset options.'
     ]
   },
   {
@@ -45,13 +44,12 @@ export const experience: ExperienceEntry[] = [
     position: 'Senior Platform Engineer | End User Computing',
     duration: 'April 2019 — February 2022',
     summary:
-      'Engineered and maintained the VMware Anywhere Workspace platform, supporting diverse VDI use cases and more than 10,000 corporate and BYOD mobile devices.',
+      'Engineered and maintained VMware Anywhere Workspace for virtual desktop infrastructure (VDI) and more than 10,000 corporate and employee-owned mobile devices.',
     highlights: [
-      'Improved VDI delivery processes, reducing lead time by 22% while enabling a 300% increase in volume.',
-      'Developed ServiceNow integrations for Workspace ONE to meet new global business requirements during the pandemic.',
-      'Ensured continuity for a hybrid workforce by adapting and optimizing operational workflows.',
-      'Implemented infrastructure health monitoring using Splunk and PagerDuty APIs.',
-      'Researched and evaluated new cloud-based virtual workspace technologies, including VMware on AWS, AWS WorkSpaces, and Horizon on Azure.'
+      'Cut VDI delivery lead time by 22% while enabling a 300% increase in delivery volume.',
+      'Built ServiceNow integrations for Workspace ONE and adapted operational workflows to support a global hybrid workforce during the pandemic.',
+      'Set up infrastructure health monitoring with Splunk and PagerDuty APIs.',
+      'Evaluated cloud options for virtual desktops, including VMware Cloud on AWS, Amazon WorkSpaces, and Horizon on Azure.'
     ]
   },
   {
@@ -59,13 +57,12 @@ export const experience: ExperienceEntry[] = [
     position: 'Hybrid Cloud Infrastructure Engineer | Chief Technology Office',
     duration: 'September 2016 — April 2019',
     summary:
-      'Engineered and supported hybrid cloud services including DNS, NTP, Active Directory, network peering, routing, and Palo Alto egress using Python and CloudFormation across a large AWS Organization.',
+      'Built and operated shared hybrid cloud services across a multi-account AWS environment, including DNS, NTP, Active Directory, network peering, routing, and outbound traffic through Palo Alto firewalls.',
     highlights: [
-      'Created Bamboo CI/CD build and deployment specifications in Java and YAML to enable one-click infrastructure deployments.',
-      'Authored AWS CloudFormation templates and deployed them through enterprise CI/CD pipelines.',
-      'Defined KPIs for critical infrastructure components using CloudWatch metrics, logs, and on-prem telemetry.',
-      'Developed Python Lambda functions to aggregate data across a multi-account AWS environment.',
-      'Mentored FinTech product teams through cloud adoption and modernization.'
+      'Enabled one-click infrastructure deployments by writing AWS CloudFormation templates and Bamboo CI/CD specifications in Java and YAML.',
+      'Defined infrastructure health metrics using Amazon CloudWatch logs and metrics alongside telemetry from on-premises systems.',
+      'Built Python functions in AWS Lambda to aggregate data across AWS accounts.',
+      'Mentored fintech product teams on cloud adoption and modernization.'
     ]
   },
   {
@@ -73,12 +70,11 @@ export const experience: ExperienceEntry[] = [
     position: 'Systems Operations Analyst | Global Technology Office',
     duration: 'May 2014 — September 2016',
     summary:
-      'Administered more than 5,000 Windows servers in a global, highly available, distributed environment. Supported bare-metal, ESXi, and Hyper-V platforms while participating in ITIL-aligned incident management.',
+      'Administered more than 5,000 Windows servers worldwide across physical, VMware ESXi, and Hyper-V platforms. Supported incident management using ITIL practices.',
     highlights: [
-      'Served as primary engineer for enterprise file shares and home directories supporting over 15,000 users.',
-      'Migrated a major FTP environment from IIS 6/7 to IIS 8.',
-      'Implemented Splunk monitoring of IIS logs to improve incident response and traffic analysis.',
-      'Reduced mean-time-to-detect for service account lockout incidents by more than 90% through automated alerting.',
+      'Cut average detection time for service account lockouts by more than 90% by automating alerts.',
+      'Served as the primary engineer for enterprise file shares and home directories used by more than 15,000 people.',
+      'Migrated an enterprise FTP environment from IIS 6 and 7 to IIS 8 and used Splunk to monitor IIS logs for incident response and traffic analysis.',
       'Automated routine operational tasks using PowerShell.'
     ]
   },
@@ -89,9 +85,9 @@ export const experience: ExperienceEntry[] = [
     summary:
       'Managed annual testing cycles for investment reporting systems and new in-house applications.',
     highlights: [
-      'Collaborated with business partners, developers, and DBAs on requirements and application design.',
+      'Worked with business teams, developers, and database administrators to define requirements and shape application designs.',
       'Trained mutual fund reporting teams on tools and processes to improve testing standards and consistency.',
-      'Led a DMAIC initiative to modernize the CAT Test Readiness Review process.'
+      'Led a process improvement initiative using DMAIC to update the CAT Test Readiness Review.'
     ]
   }
 ]
