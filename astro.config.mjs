@@ -40,13 +40,6 @@ export default defineConfig({
           item.priority = 0.8
         }
 
-        // Pages - medium priority
-        else if (item.url.includes('/pages/')) {
-          // @ts-expect-error - Valid sitemap changefreq value
-          item.changefreq = 'monthly'
-          item.priority = 0.7
-        }
-
         // All other pages
         else {
           // @ts-expect-error - Valid sitemap changefreq value

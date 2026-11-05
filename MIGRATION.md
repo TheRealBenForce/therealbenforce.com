@@ -12,7 +12,7 @@ The existing Astro 5 app now uses the global and typography styles from [AstroPa
 
 ## Content
 
-Personal information is in `src/data/site-config.ts`. Resume files are `experience.ts`, `education.ts`, and `certifications.ts`. These were checked against the existing .com site. The two seeded projects use descriptions already in this repository. Empty categories have no invented entries or photographs. The SOAR article and Uses page were preserved from the earlier migration; review those before publishing.
+Personal information is in `src/data/site-config.ts`. Resume files are `experience.ts`, `education.ts`, and `certifications.ts`. These were checked against the existing .com site. The two seeded projects use descriptions already in this repository. Empty categories have no invented entries or photographs. The SOAR article was preserved from the earlier migration; review it before publishing.
 
 Add a Markdown file to `src/content/projects/`:
 

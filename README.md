@@ -43,19 +43,6 @@ featured: false
 ---
 ```
 
-### Pages
-
-Create a new `.md` file in `src/content/pages/` with:
-
-```yaml
----
-title: 'Page Title'
-description: 'A short description'
----
-```
-
-Access at `/pages/your-file-name`.
-
 ### Resume Data
 
 Edit the TypeScript files in `src/data/` for personal and resume information:

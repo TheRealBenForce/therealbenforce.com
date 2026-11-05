@@ -20,16 +20,6 @@ const blog = defineCollection({
   })
 })
 
-const pages = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.string().optional(),
-    updatedDate: z.string().optional()
-  })
-})
-
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -41,4 +31,4 @@ const projects = defineCollection({
   })
 })
 
-export const collections = { blog, pages, projects }
+export const collections = { blog, projects }
