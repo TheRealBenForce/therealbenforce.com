@@ -1,7 +1,23 @@
 ---
 import { getCollection } from 'astro:content'
-interface Props { category?: string }
-const { category } = Astro.props
+interface Props { category?: string; bulleted?: boolean }
+const { category, bulleted = false } = Astro.props
 const projects = await getCollection('projects', ({ data }) => !category || data.category === category)
 ---
-{projects.length ? projects.map(project => <article class="entry"><h2><a class="text-link" href={`/projects/entry/${project.id}/`}>{project.data.title}</a></h2><p class="muted">{project.data.description}</p></article>) : <p class="empty-state">No projects published here yet. In the meantime, <a class="text-link" href="/projects/">browse all projects</a>.</p>}
+{projects.length === 0 ? (
+ <p class="empty-state">No projects published here yet. In the meantime, <a class="text-link" href="/projects/">browse all projects</a>.</p>
+) : bulleted ? (
+ <ul class="list-disc space-y-2 pl-6 marker:text-accent">
+  {projects.sort((a, b) => a.data.title.localeCompare(b.data.title)).map(project => (
+   <li>
+    <a class="text-link" href={`/projects/entry/${project.id}/`}>{project.data.title}</a>
+    <span class="muted"> — {project.data.description}</span>
+   </li>
+  ))}
+ </ul>
+) : projects.map(project => (
+ <article class="entry">
+  <h2><a class="text-link" href={`/projects/entry/${project.id}/`}>{project.data.title}</a></h2>
+  <p class="muted">{project.data.description}</p>
+ </article>
+))}
