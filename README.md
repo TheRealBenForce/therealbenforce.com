@@ -2,7 +2,7 @@
 
 Personal site of **Ben Force** — enterprise security professional, SOAR developer, and cloud infrastructure engineer.
 
-Built with Astro and Tailwind CSS, adapting AstroPaper's minimal styling. See [MIGRATION.md](MIGRATION.md) for the design, content workflow, and migration details.
+Built with Astro and Tailwind CSS, adapting AstroPaper's minimal styling.
 
 ## Development
 
