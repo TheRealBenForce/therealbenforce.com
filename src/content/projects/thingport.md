@@ -7,7 +7,7 @@ url: https://github.com/TautvydasDerzinskas/Thingport
 
 Thingport brings models from sites like Printables, MakerWorld, and Thingiverse into a local library alongside uploaded files. It can keep the source link with the model and preview common 3D formats in the browser.
 
-## Unique use cases
+## Use Cases - Model Storage and Parametric Exports
 
 I don’t use agentic AI to manage Thingport. I wanted to include it here because 3D printing is a big enough part of my hobbies to have its own [section on this site](/projects/3d-print/).
 

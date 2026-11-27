@@ -7,7 +7,7 @@ url: https://github.com/bookorbit/bookorbit
 
 BookOrbit catalogs digital books and lets you read or listen in a browser. It can also serve an OPDS catalog to compatible reading apps.
 
-## Unique use cases
+## Use Cases - AI Reports and White Papers
 
 Alongside my books, I use BookOrbit to read reports and white papers. I have AI agents generate reports on a regular schedule and scrape the web for white papers.
 

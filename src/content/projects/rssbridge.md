@@ -7,7 +7,7 @@ url: https://github.com/RSS-Bridge/rss-bridge
 
 RSS-Bridge turns updates from supported websites into feeds you can subscribe to in an RSS reader. Each bridge handles a particular site or task, such as tracking posts from a profile or pulling updates from part of a page.
 
-## Unique use cases
+## Use Cases - AI Feed Link Generation
 
 RSS is still one of my favorite ways to keep up with the news while being exposed to minimal ads. My preferred feed server is [FreshRSS](https://freshrss.org/), and I read my feeds in [Reeder Classic](https://www.reeder.app/classic/) on my iPad and [Capy Reader](https://capyreader.com/) on my Android phone. But I'd really like to talk about RSS Bridge.
 

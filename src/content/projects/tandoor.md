@@ -7,7 +7,7 @@ url: https://github.com/TandoorRecipes/recipes
 
 Tandoor Recipes keeps recipes in a searchable collection. You can import recipes from supported websites, schedule them in a meal plan, and turn the plan’s ingredients into a shopping list.
 
-## Use case
+## Use Cases - AI Recipe Creation and Imports
 
 I'm a home cook for awhile now, taking in large part the task of meal planning and cooking for my family. I've noticed there isn't a lot of variation among recipes. A dash of this here, a sprinkle of that there. But by and large, a meatball recipe is the same everywhere. I know people may disagree, but in my experience AI can give me a really good starting point for most recipes. I just describe how I would want it and presto, there it is. But I have agent skills that take it one step further and load it up into my recipe management platform for safe keeping. It's also great at ingrediant substitution for allergens and personal preferences.
 

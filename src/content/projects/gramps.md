@@ -7,7 +7,7 @@ url: https://github.com/gramps-project/gramps-web
 
 Gramps Web brings the Gramps genealogy tools into a browser. A family tree can connect people and events with source citations, places, and media such as scanned records and photographs.
 
-## Unique use cases
+## Use Cases - AI Family Tree Research
 
 I use Gramps Web to build my own family tree. I do a lot of research on Ancestry and Family Tree Finder, but I find those sites cluttered when I want to show my family what I’ve found. Gramps gives me a place to put the tree together in a way I’m happy to share with them.
 
