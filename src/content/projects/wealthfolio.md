@@ -5,11 +5,25 @@ category: selfhost
 url: https://github.com/wealthfolio/wealthfolio
 ---
 
-Wealthfolio brings holdings and transactions from multiple accounts into one dashboard. It can show portfolio performance and allocation, and the self-hosted edition keeps its database on your server.
+Wealthfolio brings holdings and transactions from multiple accounts into one dashboard. It can show portfolio performance and allocation, and the self-hosted edition puts you in control of the sensitive data that leaves your server.
 
-## Unique use cases
+## Use Cases - AI Merchant Categorization
 
-I’ll fill in what I bring into Wealthfolio and which views I come back to when reviewing my accounts.
+I used an AI agent to turn several months of bank and credit-card exports into a populated, categorized Wealthfolio instance so I can better understand my spending habits. The biggest help was working through hundreds of transactions and turning the patterns we established into recurring categorization rules.
+
+### Getting the transactions in
+
+The agent reverse-engineered Wealthfolio’s APIs and built CSV importers for each financial institution. It normalized the transaction data, proposed first-pass categories for merchants, and wrote the results directly into my self-hosted Wealthfolio server.
+
+### Reviewing the categories myself
+
+The agent then exported every transaction into a spreadsheet with a suggested category. That gave me a way to make the subjective decisions myself, including how I wanted particular purchases and merchants categorized.
+
+When I returned the edited spreadsheet, the agent reconciled it against the live database, applied hundreds of category changes, and verified the results.
+
+### Turning decisions into rules
+
+Once we had established patterns, the agent converted my recurring merchant decisions into more than 100 automatic categorization rules. Those rules carry my choices forward to future transactions, saving me from repeatedly categorizing purchases from the same merchants.
 
 ## Docker Compose
 
@@ -31,7 +45,7 @@ services:
       WF_AUTH_PASSWORD_HASH: ${WF_AUTH_PASSWORD_HASH:?Generate an Argon2id password hash}
       WF_AUTH_TOKEN_TTL_MINUTES: ${WF_AUTH_TOKEN_TTL_MINUTES:-60}
       WF_CORS_ALLOW_ORIGINS: ${WF_CORS_ALLOW_ORIGINS:?Set the Wealthfolio origin}
-      WF_MCP_ENABLED: "true"
+      WF_MCP_ENABLED: 'true'
     healthcheck:
       test:
         - CMD
