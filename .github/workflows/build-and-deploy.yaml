@@ -1,24 +1,30 @@
-name: Build and Deploy to S3
+name: Build and Deploy to GitHub Pages
 
 on:
   push:
+    branches: [main]
     paths:
       - src/**
       - public/**
       - package.json
       - package-lock.json
       - astro.config.mjs
+      - tsconfig.json
+      - .github/workflows/build-and-deploy.yaml
+  pull_request:
+    branches: [main]
+    paths:
+      - src/**
+      - public/**
+      - package.json
+      - package-lock.json
+      - astro.config.mjs
+      - tsconfig.json
       - .github/workflows/build-and-deploy.yaml
   workflow_dispatch:
-    inputs:
-      bucket:
-        description: 'Choose target S3 bucket for the built dist'
-        required: true
-        default: staging.therealbenforce.com
-        type: choice
-        options:
-          - staging.therealbenforce.com
-          - therealbenforce.com
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -32,6 +38,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -39,35 +46,30 @@ jobs:
       - name: Build the site
         run: npm run build
 
-      - name: Deploy to S3
-        run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            BUCKET=${{ github.event.inputs.bucket }}
-          elif [ "${{ github.ref }}" != "refs/heads/main" ]; then
-            BUCKET="staging.therealbenforce.com"
-          else
-            BUCKET="therealbenforce.com"
-          fi
-          aws s3 sync dist/ s3://$BUCKET --delete
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
 
-      - name: Invalidate CloudFront distribution on main branch
-        if: github.ref == 'refs/heads/main'
-        run: |
-          aws cloudfront create-invalidation --distribution-id E12E3K1OI02YXE --paths "/*"
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
 
-      - name: Add deployment link to summary
-        run: |
-          if [ "${{ github.ref }}" == "refs/heads/main" ]; then
-            BUCKET="therealbenforce.com"
-            echo "Website Cloudfront link: [https://$BUCKET](https://$BUCKET)" >> $GITHUB_STEP_SUMMARY
-          else
-            BUCKET="staging.therealbenforce.com"
-          fi
-          S3="http://$BUCKET.s3-website-us-east-1.amazonaws.com/"
-          echo "Website S3 link: [$S3]($S3)" >> $GITHUB_STEP_SUMMARY
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

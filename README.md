@@ -19,9 +19,9 @@ Run `npm run lint` and `npm run check-types` before merging. Prettier settings l
 
 ## Deployment
 
-The GitHub Actions workflow in `.github/workflows/build-and-deploy.yaml` installs dependencies with `npm ci`, builds Astro, and uploads the root `dist/` directory to S3. Matching pushes to `main` deploy to production; other branches deploy to staging. Manual runs select the target bucket.
+The GitHub Actions workflow in `.github/workflows/build-and-deploy.yaml` installs dependencies with `npm ci`, builds Astro, and deploys `dist/` to GitHub Pages. Matching pushes to `main` deploy to production. Pull requests targeting `main` build the site without deploying. Manual runs deploy only when `main` is selected; runs on other branches only build. The deployment URL appears in the `github-pages` environment on the workflow run.
 
-AWS infrastructure and its CloudFormation stack are maintained and deployed from a separate repository. This repository deploys website content to the existing infrastructure. Response headers and caching belong in the infrastructure configuration.
+The workflow uses GitHub's built-in token and OIDC permissions; AWS credentials are no longer needed. There is no staging deployment. Existing AWS infrastructure and DNS are managed separately; this workflow does not remove them.
 
 ## Adding Content
 
