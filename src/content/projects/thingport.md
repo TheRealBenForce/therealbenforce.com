@@ -9,7 +9,19 @@ Thingport brings models from sites like Printables, MakerWorld, and Thingiverse 
 
 ## Unique use cases
 
-I’ll fill in how I organize print ideas, keep track of where models came from, and find files again when I’m ready to print.
+I don’t use agentic AI to manage Thingport. I wanted to include it here because 3D printing is a big enough part of my hobbies to have its own [section on this site](/projects/3d-print/).
+
+I have two personal use cases for Thingport:
+
+- Safe keeping of models I come across outside the big hosting sites like MakerWorld and Thingiverse. It gives those files a home in my model library where I can find them again when I want to print them.
+- Storage for specific exports of parametric models. Once I’ve adjusted a model’s parameters, I can save that version in Thingport and come back to the exact export I wanted to print.
+
+<figure>
+  <a href="/images/projects/thingport-model-library.png" aria-label="View the Thingport model library screenshot at full size">
+    <img src="/images/projects/thingport-model-library.png" width="2261" height="1369" loading="lazy" decoding="async" alt="My Thingport model library, with categories alongside previews of saved 3D models." />
+  </a>
+  <figcaption>Some of the models I keep in Thingport.</figcaption>
+</figure>
 
 ## Docker Compose
 
