@@ -81,7 +81,7 @@ body { margin: 0; line-height: 1.75; }
 .menu-close-icon { display:none; }
 .menu-toggle[aria-expanded="true"] .menu-open-icon { display:none; }
 .menu-toggle[aria-expanded="true"] .menu-close-icon { display:block; }
-.brand { font-size:1.25rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+.brand { font-size:1.5rem; font-weight:700; text-decoration:none; white-space:nowrap; }
 nav { display:flex; align-items:center; flex-wrap:wrap; gap:1.25rem; font-size:.875rem; }
 nav a, summary { text-decoration:none; }
 nav a:hover, summary:hover { color:var(--accent); }

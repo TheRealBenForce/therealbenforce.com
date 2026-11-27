@@ -3,20 +3,18 @@ import Layout from '@/layouts/Layout.astro'
 import { siteConfig } from '@/data/site-config'
 ---
 
-<Layout title='About' description={siteConfig.intro}>
+<Layout title="About" description={siteConfig.intro}>
   <h1>About</h1>
-  <div class='app-prose'>
+  <div class="app-prose">
     <p>{siteConfig.intro}</p><h2>What I work on</h2><p>
       My experience spans security operations, DevSecOps, enterprise platforms, and hybrid cloud infrastructure. I
-      currently work as a Lead SOAR Developer in The Vanguard Group's Security Operations Center.
+      currently work as a Lead SOAR Developer in the Financial Services industry.
     </p><h2>Elsewhere on this site</h2><p>
-      Explore <a href='/projects/'>projects</a> across 3D printing, selfhosting, and game photography, or browse my <a
-        href='/blog/'>occasional writing</a
+      Explore <a href="/projects/">projects</a> across 3D printing, selfhosting, agentic AI, and other things I work on.
+    </p><p><a href="/resume/">View my full resume →</a></p><h2>Get in touch</h2><p>
+      Find me on <a href={siteConfig.social.github}>GitHub</a> and <a href={siteConfig.social.linkedin}>LinkedIn</a>, or <a
+        href={`mailto:${siteConfig.email}`}>send an email</a
       >.
-    </p><p><a href='/resume/'>View my full resume →</a></p><h2>Get in touch</h2><p>
-      Find me on <a href={siteConfig.social.github}>GitHub</a> and <a
-        href={siteConfig.social.linkedin}>LinkedIn</a
-      >, or <a href={`mailto:${siteConfig.email}`}>send an email</a>.
     </p>
   </div>
 </Layout>

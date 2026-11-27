@@ -25,7 +25,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['3d-print', 'selfhost', 'game-photography']).optional(),
+    category: z.enum(['3d-print', 'selfhost', 'game-photography', 'other']).optional(),
     url: z.string().url().optional(),
     featured: z.boolean().default(false)
   })

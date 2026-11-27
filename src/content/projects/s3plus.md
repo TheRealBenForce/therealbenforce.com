@@ -1,5 +1,6 @@
 ---
 title: s3plus
+category: other
 description: Infrastructure as code for a low-cost static website on AWS.
 url: https://github.com/TheRealBenForce/s3plus
 featured: true
